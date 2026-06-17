@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProAssess — Skill Evaluation System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+        <div class="header">
+            <div class="logo">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>ProAssess</span>
+            </div>
+            <div class="timer-box" id="timerBox" style="display: none;">
+                <i class="fa-solid fa-clock"></i>
+                <span id="timerText">15:00</span>
+            </div>
+        </div>
+
+        <div class="main-content">
+
+            <div class="screen active" id="startScreen">
+                <h1>Skill Assessment Test</h1>
+                <p>Select your category and difficulty to begin. You have 15 minutes to complete the quiz.</p>
+
+                <div class="form-group">
+                    <label>Enter Your Name</label>
+                    <input type="text" id="userName" placeholder="John Doe">
+                </div>
+
+                <div class="form-group">
+                    <label>Select Category</label>
+                    <div class="category-grid" id="categoryGrid"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Select Difficulty</label>
+                    <div class="difficulty-grid" id="difficultyGrid">
+                        <div class="difficulty-card" data-difficulty="Easy">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <h4>Easy</h4>
+                        </div>
+                        <div class="difficulty-card" data-difficulty="Medium">
+                            <i class="fa-solid fa-circle-half-stroke"></i>
+                            <h4>Medium</h4>
+                        </div>
+                        <div class="difficulty-card" data-difficulty="Hard">
+                            <i class="fa-solid fa-circle-exclamation"></i>
+                            <h4>Hard</h4>
+                        </div>
+                        <div class="difficulty-card" data-difficulty="Mixed">
+                            <i class="fa-solid fa-shuffle"></i>
+                            <h4>Mixed</h4>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn btn-full" id="startBtn" disabled>
+                    Start Quiz <i class="fa-solid fa-arrow-right"></i>
+                </button>
+                <button class="btn btn-outline btn-full" id="showLeaderboardBtn" style="margin-top: 10px;">
+                    <i class="fa-solid fa-trophy"></i> View Leaderboard
+                </button>
+            </div>
+
+            <div class="screen" id="quizScreen">
+                <div class="quiz-header">
+                    <div class="quiz-info">Question <span id="currentQNum">1</span> of <span id="totalQNum">10</span>
+                    </div>
+                    <div class="quiz-info">Category: <span id="currentCat">HTML</span></div>
+                </div>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+
+                <div class="question-text" id="questionText"></div>
+
+                <div class="options-list" id="optionsList"></div>
+
+                <div class="quiz-footer">
+                    <button class="btn btn-outline" id="quitBtn">
+                        <i class="fa-solid fa-xmark"></i> Quit
+                    </button>
+                    <button class="btn" id="nextBtn" disabled>
+                        Next <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="screen result-screen" id="resultScreen">
+                <div class="result-circle" id="resultCircle">
+                    <span class="result-score" id="resultScore">0</span>
+                    <span class="result-total" id="resultTotal">/ 10</span>
+                </div>
+                <div class="result-msg" id="resultMsg">Good Job!</div>
+                <div class="result-sub" id="resultSub">You completed the assessment</div>
+
+                <div style="display: flex; gap: 10px; width: 100%; justify-content: center; flex-wrap: wrap;">
+                    <button class="btn btn-outline" id="reviewBtn">
+                        <i class="fa-solid fa-eye"></i> Review Answers
+                    </button>
+                    <button class="btn btn-outline" id="leaderboardFromResultBtn">
+                        <i class="fa-solid fa-trophy"></i> Leaderboard
+                    </button>
+                    <button class="btn" id="restartBtn">
+                        <i class="fa-solid fa-rotate-right"></i> Retake Quiz
+                    </button>
+                </div>
+
+                <div class="review-section" id="reviewSection" style="display: none;"></div>
+            </div>
+
+            <div class="screen" id="leaderboardScreen">
+                <h1 style="text-align: center; margin-bottom: 10px;"><i class="fa-solid fa-trophy"
+                        style="color: var(--warning);"></i> Leaderboard</h1>
+                <p style="text-align: center; color: var(--muted); margin-bottom: 25px;">Top 10 scores from all
+                    assessments.</p>
+
+                <div class="leaderboard-table" id="leaderboardTable"></div>
+
+                <button class="btn btn-full" id="backHomeBtn" style="margin-top: 25px;">
+                    <i class="fa-solid fa-house"></i> Back to Home
+                </button>
+            </div>
+
+        </div>
+        <div class="footer">
+            &copy; 2025 ProAssess Evaluation System. All rights reserved.
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
